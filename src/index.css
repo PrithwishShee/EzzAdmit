@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .animate-gradient {
+    background-size: 200% 200%;
+  }
+}
+
+
+/* Basic UI look */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Print Styling */
+
+/* Force A4 and remove UI controls in print. Use mm units to guarantee sizes on most printers. */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+/* Avoid printing the app UI controls (buttons, uploader) */
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  /* Page container: we'll create pages sized to A4 */
+  .print-page {
+    page-break-after: always;
+    box-shadow: none !important;
+  }
+}
+
+/* Layout rules to make exactly 3 cards per A4 portrait page.
+   A4 portrait: 210mm x 297mm. Subtract margins (10mm top/bottom default from @page).
+   Available height: 297mm - 20mm = 277mm; we set each card height to around 92mm to fit 3.
+*/
+.page-container {
+  width: 210mm; /* A4 width */
+  /* no fixed height here in screen mode; we use a fixed height for print pages */
+}
+
+/* For print pages set exact height */
+.print-page {
+  width: 210mm;
+  height: 297mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+}
+
+/* Each admit card sized using mm units for print consistency */
+.admit-card-print {
+  width: calc(210mm - 20mm); /* horizontal padding inside page */
+  height: 92mm; /* ~ (297 - margins) / 3 */
+  margin: 6mm 10mm;
+  box-sizing: border-box;
+}
+
+/* Screen preview: responsive smaller cards */
+.admit-card-screen {
+  width: 320px;
+  height: 140px;
+}
